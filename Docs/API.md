@@ -128,7 +128,7 @@ The standard Nazor title bar uses `IWindow.EffectiveIcon`: an explicit `Window.I
 
 Window roots keep their caption fixed while `WindowContent` defaults to automatic scrolling; see [scrolling defaults and overrides](Guide/20-Layout-and-Scrolling.md#scrolling).
 
-Scrollbar thumbs can change painted width and color on hover or drag within a fixed hit lane. [Scrollbar properties](Guide/19-NSS-Property-Reference.md#scrollbars)
+Scrollbar thumbs can change painted width and color on hover or drag within a fixed hit lane. `ScrollbarButtons` controls when end buttons appear, and `ScrollbarButtonGlyph` selects their arrow shape. [Scrollbar properties](Guide/19-NSS-Property-Reference.md#scrollbars)
 
 App-launched DevTools use an exported native owner token and close with their source window; see [DevTools lifetime](DevTools.md).
 

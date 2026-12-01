@@ -357,7 +357,7 @@ public sealed class DisplayListDamage
 
         private static bool Same(DrawCommand a, DrawCommand b) => (a, b) switch
         {
-            (DrawPolyline x, DrawPolyline y) => x.Thickness == y.Thickness && x.Color == y.Color && x.Points.SequenceEqual(y.Points),
+            (DrawPolyline x, DrawPolyline y) => x.Thickness == y.Thickness && x.Color == y.Color && x.Filled == y.Filled && x.Points.SequenceEqual(y.Points),
             (FillGradient x, FillGradient y) => x.Rect == y.Rect && x.Radius == y.Radius && SameBrush(x.Brush, y.Brush),
             (DrawBorder x, DrawBorder y) => x.Rect == y.Rect && x.Radius == y.Radius && x.Widths == y.Widths
                 && x.Top == y.Top && x.Right == y.Right && x.Bottom == y.Bottom && x.Left == y.Left
@@ -375,7 +375,7 @@ public sealed class DisplayListDamage
 
         private static int Hash(DrawCommand command) => command switch
         {
-            DrawPolyline line => HashCode.Combine(line.Thickness, line.Color, line.Points.Count),
+            DrawPolyline line => HashCode.Combine(line.Thickness, line.Color, line.Filled, line.Points.Count),
             FillGradient gradient => HashCode.Combine(gradient.Rect, gradient.Radius, gradient.Brush.Stops.Count),
             DrawBorder border => HashCode.Combine(border.Rect, border.Radius, border.Widths, border.Top, border.Right, border.Bottom, border.Left),
             _ => command.GetHashCode(),

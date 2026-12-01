@@ -44,10 +44,12 @@
         scrollbar-thumb-border-width: 1px;
         scrollbar-thumb-border-color: #9a9a9a;
         scrollbar-buttons: visible;
+        scrollbar-button-glyph: triangle;
         scrollbar-button-length: 17px;
         scrollbar-button-radius: 3px;
         scrollbar-button-color: #4d4d4d;
-        scrollbar-button-disabled-color: #b2b2b2;
+        /* Windows keeps scroll arrows active at the scroll limits. */
+        scrollbar-button-disabled-color: #4d4d4d;
         scrollbar-button-background: #ebebeb;
         scrollbar-button-hover-background: #d8eefb;
         scrollbar-button-active-background: #b5dcf3;

@@ -121,6 +121,8 @@ All scrollbar properties inherit and apply to both overflowing axes. See [scroll
 | `scrollbar-thumb-border-width` | `<length>` | `0px` | Yes | Yes |
 | `scrollbar-thumb-border-color` | `<color>` | `currentColor` | Yes | Yes |
 | `scrollbar-thumb-border-highlight-color` | `auto \| <color>` | `auto` (uses thumb border color) | Yes | No |
+| `scrollbar-thumb-inner-border-color` | `<color>` | `transparent` | Yes | Yes |
+| `scrollbar-thumb-inner-border-highlight-color` | `auto \| <color>` | `auto` (uses inner border color) | Yes | No |
 | `scrollbar-track-color` | `<color>` | `transparent` | Yes | Yes |
 | `scrollbar-track-hover-color` | `auto \| <color>` | `auto` (uses track color) | Yes | No |
 | `scrollbar-radius` | `<length>` | `2px` | Yes | Yes |
@@ -137,7 +139,15 @@ All scrollbar properties inherit and apply to both overflowing axes. See [scroll
 | `scrollbar-track-radius` | `auto \| <length>` | `auto` (uses `scrollbar-radius`) | Yes | Yes |
 | `scrollbar-track-border-width` | `<length>` | `0px` | Yes | Yes |
 | `scrollbar-track-border-color` | `<color>` | `currentColor` | Yes | Yes |
-| `scrollbar-buttons` | `none \| visible` | `none` | Yes | No |
+| `scrollbar-buttons` | `none \| visible \| expanded` | `none` | Yes | No |
+| `scrollbar-button-glyph` | `chevron \| triangle \| caret \| raised-triangle` | `chevron` | Yes | No |
+| `scrollbar-button-border-width` | `<length>` | `0px` | Yes | Yes |
+| `scrollbar-button-border-color` | `<color>` | `currentColor` | Yes | Yes |
+| `scrollbar-button-border-highlight-color` | `auto \| <color>` | `auto` (uses button border color) | Yes | No |
+| `scrollbar-button-inner-border-color` | `<color>` | `transparent` | Yes | Yes |
+| `scrollbar-button-inner-border-highlight-color` | `auto \| <color>` | `auto` (uses inner border color) | Yes | No |
+| `scrollbar-button-active-border-color` | `auto \| <color>` | `auto` (sunken bevel) | Yes | No |
+| `scrollbar-button-active-glyph-offset` | `<length>` | `0px` | Yes | No |
 | `scrollbar-button-length` | `<length>` | `16px` | Yes | Yes |
 | `scrollbar-button-color` | `<color>` | `currentColor` | Yes | Yes |
 | `scrollbar-button-background` | `<color>` | `transparent` | Yes | Yes |

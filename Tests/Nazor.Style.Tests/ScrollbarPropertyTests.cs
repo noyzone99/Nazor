@@ -38,6 +38,11 @@ public sealed class ScrollbarPropertyTests
     [InlineData("scrollbar-track-radius: auto; scrollbar-track-border-width: 1px; scrollbar-track-border-color: red; scrollbar-button-radius: 2px")]
     [InlineData("scrollbar-track-radius: 4px; scrollbar-button-background: blue; scrollbar-button-hover-background: red; scrollbar-button-active-background: green; scrollbar-button-disabled-color: gray; scrollbar-button-color: white")]
     [InlineData("scrollbar-button-repeat-delay: .4s; scrollbar-button-repeat-interval: 50ms")]
+    [InlineData("scrollbar-buttons: expanded; scrollbar-button-glyph: caret")]
+    [InlineData("scrollbar-buttons: none; scrollbar-button-glyph: triangle")]
+    [InlineData("scrollbar-button-glyph: raised-triangle; scrollbar-button-border-width: 1px; scrollbar-button-border-color: black; scrollbar-button-border-highlight-color: white")]
+    [InlineData("scrollbar-button-inner-border-color: gray; scrollbar-button-inner-border-highlight-color: auto; scrollbar-button-active-border-color: gray; scrollbar-button-active-glyph-offset: 1px")]
+    [InlineData("scrollbar-button-active-border-color: auto; scrollbar-thumb-inner-border-color: gray; scrollbar-thumb-inner-border-highlight-color: white")]
     public void Scrollbar_values_compile_serialize_and_emit(string declaration)
     {
         var result = NssCompiler.Compile("scrollbar", "Viewer { " + declaration + "; }");
@@ -65,6 +70,10 @@ public sealed class ScrollbarPropertyTests
     [InlineData("scrollbar-reveal-distance: -1px")]
     [InlineData("scrollbar-placement: beside")]
     [InlineData("scrollbar-buttons: auto")]
+    [InlineData("scrollbar-button-glyph: arrow")]
+    [InlineData("scrollbar-button-border-width: -1px")]
+    [InlineData("scrollbar-button-active-glyph-offset: 10%")]
+    [InlineData("scrollbar-button-active-border-color: 2px")]
     [InlineData("scrollbar-button-length: -1px")]
     [InlineData("scrollbar-button-step: -1px")]
     [InlineData("scrollbar-button-repeat-interval: -1ms")]

@@ -106,6 +106,15 @@ public static partial class StyleProperties
     {
         ["none"] = Style.ScrollbarVisibility.None, ["visible"] = Style.ScrollbarVisibility.Visible, ["autohide"] = Style.ScrollbarVisibility.AutoHide,
     };
+    private static readonly Dictionary<string, ScrollbarButtons> ScrollbarButtonsKeywords = new()
+    {
+        ["none"] = Style.ScrollbarButtons.None, ["visible"] = Style.ScrollbarButtons.Visible, ["expanded"] = Style.ScrollbarButtons.Expanded,
+    };
+    private static readonly Dictionary<string, ScrollbarButtonGlyph> ScrollbarButtonGlyphKeywords = new()
+    {
+        ["chevron"] = Style.ScrollbarButtonGlyph.Chevron, ["triangle"] = Style.ScrollbarButtonGlyph.Triangle, ["caret"] = Style.ScrollbarButtonGlyph.Caret,
+        ["raised-triangle"] = Style.ScrollbarButtonGlyph.RaisedTriangle,
+    };
     private static readonly Dictionary<string, FontStyle> FontStyleKeywords = new() { ["normal"] = Style.FontStyle.Normal, ["italic"] = Style.FontStyle.Italic };
     private static readonly Dictionary<string, FontOpticalSizing> FontOpticalSizingKeywords = new() { ["auto"] = Style.FontOpticalSizing.Auto, ["none"] = Style.FontOpticalSizing.None, ["native"] = Style.FontOpticalSizing.Native };
     private static readonly Dictionary<string, TextAlign> TextAlignKeywords = new()
@@ -454,6 +463,14 @@ public static partial class StyleProperties
     public static readonly StyleProperty<NativeColor> ScrollbarThumbBorderHighlightColor = Add("scrollbar-thumb-border-highlight-color", NativeColor.Auto, true, StyleEffects.Paint,
         r => r.TryConsumeIdent("auto") ? NativeColor.Auto : new NativeColor(ParseColor(r)), syntax: "auto | <color>");
 
+    /// <summary>Gets the inherited color of the thumb's inner border ring, drawn inside the outer border with the same width.</summary>
+    public static readonly StyleProperty<Color> ScrollbarThumbInnerBorderColor = Add("scrollbar-thumb-inner-border-color", Style.Color.Transparent, true, StyleEffects.Paint,
+        ParseColor, animatable: true, syntax: "<color>");
+
+    /// <summary>Gets the inherited top and left color of a square thumb's inner border ring. Auto uses the inner border color.</summary>
+    public static readonly StyleProperty<NativeColor> ScrollbarThumbInnerBorderHighlightColor = Add("scrollbar-thumb-inner-border-highlight-color", NativeColor.Auto, true, StyleEffects.Paint,
+        r => r.TryConsumeIdent("auto") ? NativeColor.Auto : new NativeColor(ParseColor(r)), syntax: "auto | <color>");
+
     /// <summary>Gets the inherited scrollbar track color.</summary>
     public static readonly StyleProperty<Color> ScrollbarTrackColor = Add("scrollbar-track-color", Style.Color.Transparent, true, StyleEffects.Paint, ParseColor, animatable: true, syntax: "<color>");
 
@@ -505,9 +522,13 @@ public static partial class StyleProperties
     /// <summary>Gets the inherited track border color.</summary>
     public static readonly StyleProperty<Color> ScrollbarTrackBorderColor = Add("scrollbar-track-border-color", Style.Color.CurrentColor, true, StyleEffects.Paint, ParseColor, animatable: true, syntax: "<color>");
 
-    /// <summary>Gets whether inherited scrollbar end buttons are shown.</summary>
-    public static readonly StyleProperty<bool> ScrollbarButtons = Add("scrollbar-buttons", false, true, StyleEffects.Paint,
-        r => ParseKeyword(r, new Dictionary<string, bool> { ["none"] = false, ["visible"] = true }), syntax: "none | visible");
+    /// <summary>Gets whether inherited scrollbar end buttons are shown, always or only while the scrollbar is expanded.</summary>
+    public static readonly StyleProperty<ScrollbarButtons> ScrollbarButtons = Add("scrollbar-buttons", Style.ScrollbarButtons.None, true, StyleEffects.Paint,
+        r => ParseKeyword(r, ScrollbarButtonsKeywords), syntax: Choice(ScrollbarButtonsKeywords));
+
+    /// <summary>Gets the inherited arrow drawn on scrollbar end buttons.</summary>
+    public static readonly StyleProperty<ScrollbarButtonGlyph> ScrollbarButtonGlyph = Add("scrollbar-button-glyph", Style.ScrollbarButtonGlyph.Chevron, true, StyleEffects.Paint,
+        r => ParseKeyword(r, ScrollbarButtonGlyphKeywords), syntax: Choice(ScrollbarButtonGlyphKeywords));
 
     /// <summary>Gets the inherited button length along its scrollbar axis, clamped for short scrollbars.</summary>
     public static readonly StyleProperty<Length> ScrollbarButtonLength = Add("scrollbar-button-length", Length.Px(16), true, StyleEffects.Paint, r => ParseLength(r, allowPercent: false), animatable: true, syntax: "<length>");
@@ -529,6 +550,40 @@ public static partial class StyleProperties
 
     /// <summary>Gets the inherited end-button corner radius.</summary>
     public static readonly StyleProperty<Length> ScrollbarButtonRadius = Add("scrollbar-button-radius", Length.Px(2), true, StyleEffects.Paint, r => ParseLength(r, allowPercent: false), animatable: true, syntax: "<length>");
+
+    /// <summary>
+    /// Gets the inherited width of each end-button border ring. A <c>raised-triangle</c> glyph uses it to shade the arrow's
+    /// edges instead of framing the button.
+    /// </summary>
+    public static readonly StyleProperty<Length> ScrollbarButtonBorderWidth = Add("scrollbar-button-border-width", Length.Zero, true, StyleEffects.Paint,
+        r => ParseLength(r, allowPercent: false), animatable: true, syntax: "<length>");
+
+    /// <summary>Gets the inherited bottom and right (shadow) color of the end-button border.</summary>
+    public static readonly StyleProperty<Color> ScrollbarButtonBorderColor = Add("scrollbar-button-border-color", Style.Color.CurrentColor, true, StyleEffects.Paint,
+        ParseColor, animatable: true, syntax: "<color>");
+
+    /// <summary>Gets the inherited top and left (highlight) color of the end-button border. Auto uses the border color.</summary>
+    public static readonly StyleProperty<NativeColor> ScrollbarButtonBorderHighlightColor = Add("scrollbar-button-border-highlight-color", NativeColor.Auto, true, StyleEffects.Paint,
+        r => r.TryConsumeIdent("auto") ? NativeColor.Auto : new NativeColor(ParseColor(r)), syntax: "auto | <color>");
+
+    /// <summary>Gets the inherited bottom and right color of the end-button inner border ring, drawn inside the outer ring.</summary>
+    public static readonly StyleProperty<Color> ScrollbarButtonInnerBorderColor = Add("scrollbar-button-inner-border-color", Style.Color.Transparent, true, StyleEffects.Paint,
+        ParseColor, animatable: true, syntax: "<color>");
+
+    /// <summary>Gets the inherited top and left color of the end-button inner border ring. Auto uses the inner border color.</summary>
+    public static readonly StyleProperty<NativeColor> ScrollbarButtonInnerBorderHighlightColor = Add("scrollbar-button-inner-border-highlight-color", NativeColor.Auto, true, StyleEffects.Paint,
+        r => r.TryConsumeIdent("auto") ? NativeColor.Auto : new NativeColor(ParseColor(r)), syntax: "auto | <color>");
+
+    /// <summary>
+    /// Gets the inherited border of a pressed end button. Auto swaps the highlight and shadow colors so the button looks sunken;
+    /// a color draws a flat outer ring of that color and hides the inner ring.
+    /// </summary>
+    public static readonly StyleProperty<NativeColor> ScrollbarButtonActiveBorderColor = Add("scrollbar-button-active-border-color", NativeColor.Auto, true, StyleEffects.Paint,
+        r => r.TryConsumeIdent("auto") ? NativeColor.Auto : new NativeColor(ParseColor(r)), syntax: "auto | <color>");
+
+    /// <summary>Gets the inherited distance a pressed end button moves its arrow right and down.</summary>
+    public static readonly StyleProperty<Length> ScrollbarButtonActiveGlyphOffset = Add("scrollbar-button-active-glyph-offset", Length.Zero, true, StyleEffects.Paint,
+        r => ParseLength(r, allowPercent: false), syntax: "<length>");
 
     /// <summary>Gets the inherited distance scrolled by one end-button step.</summary>
     public static readonly StyleProperty<Length> ScrollbarButtonStep = Add("scrollbar-button-step", Length.Px(40), true, StyleEffects.None, r => ParseLength(r, allowPercent: false), syntax: "<length>");

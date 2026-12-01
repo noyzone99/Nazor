@@ -107,7 +107,7 @@ public sealed class TasksScrollbarsSampleTests : IDisposable
         Assert.Equal(ScrollbarVisibility.AutoHide, inheritedStyle.Get(StyleProperties.ScrollbarVisibility));
         Assert.Equal(ScrollbarPlacement.Overlay, inheritedStyle.Get(StyleProperties.ScrollbarPlacement));
         Assert.Equal(Length.Px(8), inheritedStyle.Get(StyleProperties.ScrollbarWidth));
-        Assert.False(inheritedStyle.Get(StyleProperties.ScrollbarButtons));
+        Assert.Equal(ScrollbarButtons.None, inheritedStyle.Get(StyleProperties.ScrollbarButtons));
         foreach (var surface in new[] { Configured })
         {
             Assert.True(State(surface).ViewportWidth < before);
@@ -301,7 +301,7 @@ public sealed class TasksScrollbarsSampleTests : IDisposable
             Assert.Equal(ScrollbarVisibility.AutoHide, style.Get(StyleProperties.ScrollbarVisibility));
             Assert.Equal(Length.Px(8), style.Get(StyleProperties.ScrollbarWidth));
             Assert.Equal(ScrollBehavior.Smooth, style.Get(StyleProperties.ScrollBehavior));
-            Assert.False(style.Get(StyleProperties.ScrollbarButtons));
+            Assert.Equal(ScrollbarButtons.None, style.Get(StyleProperties.ScrollbarButtons));
         }
         var store = services.GetRequiredService<ITaskStore>();
         store.Add("Keep the workspace task");

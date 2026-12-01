@@ -131,7 +131,7 @@ public sealed partial class Scene
         if (length <= 0) return null;
         var bounds = horizontal ? new Rect(viewport.X, viewport.Bottom - width - inset, length, width)
             : new Rect(viewport.Right - width - inset, viewport.Y, width, length);
-        var buttonLength = style.Get(StyleProperties.ScrollbarButtons)
+        var buttonLength = style.Get(StyleProperties.ScrollbarButtons) != ScrollbarButtons.None
             ? Math.Clamp((float)Effective(element, style, StyleProperties.ScrollbarButtonLength).Resolve(0), 0, length / 3) : 0;
         var decrease = buttonLength == 0 ? Rect.Empty : horizontal ? new Rect(bounds.X, bounds.Y, buttonLength, width)
             : new Rect(bounds.X, bounds.Y, width, buttonLength);
@@ -224,6 +224,10 @@ public sealed partial class Scene
         var thumbBorderHighlight = radius == 0 && thumbBorderWidth > 0 &&
             Effective(element, style, StyleProperties.ScrollbarThumbBorderHighlightColor).Value is { } highlight
             ? ToGraphics(highlight) : thumbBorderColor;
+        var thumbInnerColor = ToGraphics(Effective(element, style, StyleProperties.ScrollbarThumbInnerBorderColor));
+        var thumbInnerHighlight = radius == 0 && thumbBorderWidth > 0 &&
+            Effective(element, style, StyleProperties.ScrollbarThumbInnerBorderHighlightColor).Value is { } innerHighlight
+            ? ToGraphics(innerHighlight) : thumbInnerColor;
         foreach (var horizontal in new[] { false, true })
         {
             if (GetScrollBar(element, horizontal) is not { IsVisible: true } bar) continue;
@@ -245,9 +249,10 @@ public sealed partial class Scene
             var thumb = horizontal ? new Rect(bar.Thumb.X, bar.Thumb.Y + inset, bar.Thumb.Width, paintedWidth)
                 : new Rect(bar.Thumb.X + inset, bar.Thumb.Y, paintedWidth, bar.Thumb.Height);
             if (bar.Opacity < 1) builder.Add(new PushOpacity((float)bar.Opacity, bar.Bounds));
-            if (!trackColor.IsTransparent) builder.Add(new FillRectangle(bar.Track, trackRadius, trackColor));
+            var trough = style.Get(StyleProperties.ScrollbarButtonGlyph) == ScrollbarButtonGlyph.RaisedTriangle ? bar.Bounds : bar.Track;
+            if (!trackColor.IsTransparent) builder.Add(new FillRectangle(trough, trackRadius, trackColor));
             if (trackBorderWidth > 0 && !trackBorderColor.IsTransparent)
-                builder.Add(new DrawBorder(bar.Track, trackRadius, new Thickness(trackBorderWidth, trackBorderWidth, trackBorderWidth, trackBorderWidth), trackBorderColor));
+                builder.Add(new DrawBorder(trough, trackRadius, new Thickness(trackBorderWidth, trackBorderWidth, trackBorderWidth, trackBorderWidth), trackBorderColor));
             if (!thumb.IsEmpty)
             {
                 if (!thumbColor.IsTransparent) builder.Add(new FillRectangle(thumb, radius, thumbColor));
@@ -258,9 +263,15 @@ public sealed partial class Scene
                     builder.Add(new DrawBorder(thumb, radius, new Thickness(thumbBorderWidth, thumbBorderWidth, thumbBorderWidth, thumbBorderWidth),
                         leading, trailing, trailing, leading));
                 }
+                AddBevel(thumb.Deflate(new Thickness(thumbBorderWidth, thumbBorderWidth, thumbBorderWidth, thumbBorderWidth)),
+                    Math.Max(0, radius - thumbBorderWidth), thumbBorderWidth, thumbInnerHighlight, thumbInnerColor, builder);
             }
-            PaintScrollBarButton(new(element, horizontal, true), bar.DecreaseButton, style, builder);
-            PaintScrollBarButton(new(element, horizontal, false), bar.IncreaseButton, style, builder);
+            if (style.Get(StyleProperties.ScrollbarButtons) == ScrollbarButtons.Visible || expanded ||
+                pressedScrollBarButton is { } pressed && pressed.Element == element && pressed.Horizontal == horizontal)
+            {
+                PaintScrollBarButton(new(element, horizontal, true), bar.DecreaseButton, style, builder);
+                PaintScrollBarButton(new(element, horizontal, false), bar.IncreaseButton, style, builder);
+            }
             if (bar.Opacity < 1) builder.Add(Pop.Instance);
         }
     }

@@ -123,6 +123,8 @@ This reference covers the public and protected API declared by this package. Inh
 - [`StyleLevel`](#type-stylelevel)
 - [`StyleProperties`](#type-styleproperties)
 - [`ScrollbarVisibility`](#type-scrollbarvisibility)
+- [`ScrollbarButtons`](#type-scrollbarbuttons)
+- [`ScrollbarButtonGlyph`](#type-scrollbarbuttonglyph)
 - [`ScrollbarPlacement`](#type-scrollbarplacement)
 - [`StyleProperty`](#type-styleproperty)
 - [`StyleProperty<T>`](#type-stylepropertyt)
@@ -5886,6 +5888,8 @@ public static readonly StyleProperty<NativeColor> ScrollbarThumbActiveColor;
 public static readonly StyleProperty<Length> ScrollbarThumbBorderWidth;
 public static readonly StyleProperty<Color> ScrollbarThumbBorderColor;
 public static readonly StyleProperty<NativeColor> ScrollbarThumbBorderHighlightColor;
+public static readonly StyleProperty<Color> ScrollbarThumbInnerBorderColor;
+public static readonly StyleProperty<NativeColor> ScrollbarThumbInnerBorderHighlightColor;
 public static readonly StyleProperty<Color> ScrollbarTrackColor;
 public static readonly StyleProperty<NativeColor> ScrollbarTrackHoverColor;
 public static readonly StyleProperty<Length> ScrollbarRadius;
@@ -5902,7 +5906,8 @@ public static readonly StyleProperty<ScrollbarPlacement> ScrollbarPlacement;
 public static readonly StyleProperty<SizeValue> ScrollbarTrackRadius;
 public static readonly StyleProperty<Length> ScrollbarTrackBorderWidth;
 public static readonly StyleProperty<Color> ScrollbarTrackBorderColor;
-public static readonly StyleProperty<bool> ScrollbarButtons;
+public static readonly StyleProperty<ScrollbarButtons> ScrollbarButtons;
+public static readonly StyleProperty<ScrollbarButtonGlyph> ScrollbarButtonGlyph;
 public static readonly StyleProperty<Length> ScrollbarButtonLength;
 public static readonly StyleProperty<Color> ScrollbarButtonColor;
 public static readonly StyleProperty<Color> ScrollbarButtonBackground;
@@ -5910,6 +5915,13 @@ public static readonly StyleProperty<Color> ScrollbarButtonHoverBackground;
 public static readonly StyleProperty<Color> ScrollbarButtonActiveBackground;
 public static readonly StyleProperty<Color> ScrollbarButtonDisabledColor;
 public static readonly StyleProperty<Length> ScrollbarButtonRadius;
+public static readonly StyleProperty<Length> ScrollbarButtonBorderWidth;
+public static readonly StyleProperty<Color> ScrollbarButtonBorderColor;
+public static readonly StyleProperty<NativeColor> ScrollbarButtonBorderHighlightColor;
+public static readonly StyleProperty<Color> ScrollbarButtonInnerBorderColor;
+public static readonly StyleProperty<NativeColor> ScrollbarButtonInnerBorderHighlightColor;
+public static readonly StyleProperty<NativeColor> ScrollbarButtonActiveBorderColor;
+public static readonly StyleProperty<Length> ScrollbarButtonActiveGlyphOffset;
 public static readonly StyleProperty<Length> ScrollbarButtonStep;
 public static readonly StyleProperty<TimeSpan> ScrollbarButtonRepeatDelay;
 public static readonly StyleProperty<TimeSpan> ScrollbarButtonRepeatInterval;
@@ -7078,6 +7090,34 @@ public enum ScrollbarVisibility : byte
 Controls scrollbar appearance on overflowing scroll containers. `None` hides the bar while preserving scrolling. `Visible` shows it whenever its axis overflows. `AutoHide` reveals it near the pointer, while dragging or during wheel scrolling, with configurable fades.
 
 [Source](../../Sources/Core/Nazor.Style/Values/ScrollbarVisibility.cs)
+
+<a id="type-scrollbarbuttons"></a>
+
+## `ScrollbarButtons`
+
+Namespace: `Nazor.Style`
+
+```csharp
+public enum ScrollbarButtons : byte
+```
+
+Controls scrollbar end buttons. `None` gives the whole length to the thumb track. `Visible` shows the buttons whenever the scrollbar is shown. `Expanded` always reserves their space but paints them only while the scrollbar is expanded (hovered, thumb dragged or a button held), so the thumb track does not move when they appear.
+
+[Source](../../Sources/Core/Nazor.Style/Values/ScrollbarButtons.cs)
+
+<a id="type-scrollbarbuttonglyph"></a>
+
+## `ScrollbarButtonGlyph`
+
+Namespace: `Nazor.Style`
+
+```csharp
+public enum ScrollbarButtonGlyph : byte
+```
+
+Selects the arrow drawn on scrollbar end buttons. `Chevron` strokes a chevron spanning half of the button's cross size. `Triangle` fills a sharp triangle 7/16 of the cross size wide and half as tall, as on classic desktops. `Caret` fills a triangle half of the cross size wide and 3/4 as tall with rounded corners, as in WinUI. `RaisedTriangle` draws a Motif arrow 5/8 of the cross size wide and as tall, shaded with the button border colors instead of framing the button; the track then spans the whole scrollbar. Filled arrows align their base to device pixels.
+
+[Source](../../Sources/Core/Nazor.Style/Values/ScrollbarButtonGlyph.cs)
 
 <a id="type-styleproperty"></a>
 
@@ -11024,6 +11064,29 @@ Namespace `Nazor.Style`. [Source](../../Sources/Core/Nazor.Style/Values/Scrollba
 | `None = 0` | Hides scrollbars while preserving wheel, keyboard and programmatic scrolling. |
 | `Visible = 1` | Shows scrollbars whenever content overflows on the corresponding axis. |
 | `AutoHide = 2` | Reveals scrollbars near the pointer, during thumb dragging or wheel scrolling, with configurable fades. |
+
+### `ScrollbarButtons`
+
+Namespace `Nazor.Style`. [Source](../../Sources/Core/Nazor.Style/Values/ScrollbarButtons.cs)
+
+| Declaration | Contract |
+| --- | --- |
+| `public enum ScrollbarButtons` | Controls the end buttons of scrollbars. |
+| `None = 0` | Shows no end buttons; the thumb uses the whole scrollbar length. |
+| `Visible = 1` | Shows end buttons whenever the scrollbar is shown. |
+| `Expanded = 2` | Reserves the end buttons' space at all times but paints them only while the scrollbar is expanded: when the pointer is over it, its thumb is dragged or one of its buttons is held. The thumb keeps the same track in both states. |
+
+### `ScrollbarButtonGlyph`
+
+Namespace `Nazor.Style`. [Source](../../Sources/Core/Nazor.Style/Values/ScrollbarButtonGlyph.cs)
+
+| Declaration | Contract |
+| --- | --- |
+| `public enum ScrollbarButtonGlyph` | Selects the arrow drawn on scrollbar end buttons. |
+| `Chevron = 0` | A stroked chevron spanning half of the button's cross size. |
+| `Triangle = 1` | A filled triangle with sharp corners, 7/16 of the button's cross size wide and half as tall. |
+| `Caret = 2` | A filled triangle with rounded corners, half of the button's cross size wide and 3/4 as tall. |
+| `RaisedTriangle = 3` | A raised triangle as wide as 5/8 of the button's cross size and as tall as it is wide: filled with the arrow color and shaded with the button border colors, highlight on edges facing up or left. The button itself gets no frame. |
 
 ### `SizeKind`
 

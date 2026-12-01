@@ -245,11 +245,15 @@ public sealed record DrawText(TextLayout Layout, Point Origin, Color Color, Text
     };
 }
 
-/// <summary>Strokes connected segments with round caps and joins (check marks and similar vector parts).</summary>
-/// <param name="Points">The points (IReadOnlyList&lt;Point&gt;).</param>
-/// <param name="Thickness">The logical inset distances on the four edges.</param>
-/// <param name="Color">The color (Color).</param>
-public sealed record DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color) : DrawCommand;
+/// <summary>
+/// Strokes connected segments with round caps and joins (check marks and similar vector parts), or fills the closed
+/// polygon they describe.
+/// </summary>
+/// <param name="Points">The points in logical coordinates.</param>
+/// <param name="Thickness">The stroke width in logical pixels. A filled polygon is also stroked when it is positive, which rounds its corners by half of it.</param>
+/// <param name="Color">The stroke and fill color.</param>
+/// <param name="Filled">Whether to close and fill the polygon instead of only stroking the segments.</param>
+public sealed record DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color, bool Filled = false) : DrawCommand;
 
 /// <summary>Intersects the current drawing clip with a rounded rectangle until the matching Pop command.</summary>
 /// <param name="Rect">The rect (Rect).</param>
@@ -320,7 +324,7 @@ public sealed class DisplayList(Size size, IReadOnlyList<DrawCommand> commands)
                     (t.TextStart != 0 || t.TextLength is not null ? $" range={t.TextStart}+{t.TextLength?.ToString() ?? "end"}" : "") + (t.Decoration is { } d ? $" {d}" : ""),
                 FillGradient g => $"Gradient {g.Rect} r={g.Radius:0.##} {g.Brush}",
                 DrawShadow s => $"Shadow{(s.Inset ? " inset" : "")} {s.Rect} r={s.Radius:0.##} {s.Offset} blur={s.Blur:0.##} spread={s.Spread:0.##} {s.Color}",
-                DrawPolyline l => $"Polyline {string.Join(" ", l.Points)} w={l.Thickness:0.##} {l.Color}",
+                DrawPolyline l => $"{(l.Filled ? "Polygon" : "Polyline")} {string.Join(" ", l.Points)} w={l.Thickness:0.##} {l.Color}",
                 FillImage f => $"Fill {f.Area} r={f.Radius:0.##} with {f.Image} tile {f.Tile}{(f.RepeatX ? " repeat-x" : "")}{(f.RepeatY ? " repeat-y" : "")}",
                 DrawImage i => $"Image {i.Image} into {i.Destination}" + (i.Clip is { } clip ? $" clip {clip}" : "") + (i.Tint is { } tint ? $" tint {tint}" : ""),
                 PushClip c => $"Clip {c.Rect} r={c.Radius:0.##}",

@@ -178,21 +178,34 @@
 }
 
 @media (forced-colors: none) {
+    /* Windows 11 ScrollBar: a 16px lane over the content with a 2px panning indicator at rest. Hovering or dragging
+       expands the thumb to 6px and shows the 8x6px caret arrows; their 17px slots stay reserved, so the thumb never
+       moves when they appear. */
     :root {
-        scrollbar-visibility: autohide;
-        scrollbar-width: 12px;
-        scrollbar-inset: 1px;
-        scrollbar-radius: 4px;
+        scrollbar-visibility: visible;
+        scrollbar-placement: overlay;
+        scrollbar-width: 16px;
+        scrollbar-inset: 0;
+        scrollbar-radius: 3px;
         scrollbar-min-thumb-length: 30px;
-        scrollbar-thumb-width: 4px;
-        scrollbar-thumb-expanded-width: 8px;
+        scrollbar-thumb-width: 2px;
+        scrollbar-thumb-expanded-width: 6px;
         scrollbar-thumb-color: var(--winui-control-strong-fill-color-default);
         scrollbar-thumb-hover-color: var(--winui-text-fill-color-secondary);
         scrollbar-thumb-active-color: var(--winui-text-fill-color-primary);
-        scrollbar-track-hover-color: var(--winui-subtle-fill-color-secondary);
-        scrollbar-fade-in-duration: 120ms;
-        scrollbar-fade-out-duration: 160ms;
-        scrollbar-fade-out-delay: 600ms;
+        scrollbar-track-color: transparent;
+        scrollbar-track-hover-color: transparent;
+        scrollbar-buttons: expanded;
+        scrollbar-button-glyph: caret;
+        scrollbar-button-length: 17px;
+        scrollbar-button-radius: 0;
+        scrollbar-button-color: var(--winui-control-strong-fill-color-default);
+        /* WinUI keeps both arrows at full strength at the scroll limits. */
+        scrollbar-button-disabled-color: var(--winui-control-strong-fill-color-default);
+        scrollbar-button-background: transparent;
+        scrollbar-button-hover-background: transparent;
+        scrollbar-button-active-background: transparent;
+        scrollbar-button-step: 16px;
     }
 }
 
@@ -543,7 +556,10 @@ MenuButton[expanded][appearance="standard"] {
 
 SplitButtonPrimary { border-radius: 3px 0 0 3px; }
 SplitButtonTrigger { border-radius: 0 3px 3px 0; }
-MenuButtonChevron, SplitButtonChevron, SelectChevron, ComboBoxChevron { width: 14px; height: 14px; stroke-width: 1px; }
+/* WinUI draws its chevrons with 12px Segoe Fluent glyphs (ChevronDown E70D, ChevronRight E76C): an 8x4px stroke. A
+   glyph chevron spans half of its box, so 16px boxes match them; negative margins keep the previous slots. */
+MenuButtonChevron, SplitButtonChevron, SelectChevron, ComboBoxChevron { width: 16px; height: 16px; margin: -1px; stroke-width: 1px; }
+ActionRowChevron, NavigationViewRootChevron, MenuItemSubmenuArrow, TabsOverflowGlyph { width: 16px; height: 16px; margin: -3px; stroke-width: 1px; }
 Select:active > SelectChevron, ComboBoxChevron:active, MenuButton:active > MenuButtonChevron, SplitButtonTrigger:active > SplitButtonChevron {
     transform: translateY(1.875px);
     transition: transform 150ms cubic-bezier(0.167, 0.167, 0.65, 1);
@@ -936,10 +952,11 @@ Dial:disabled > DialPointer { border-color: var(--nz-muted); background: var(--n
    OverlayCornerRadius (8px) for windows, flyouts and dialogs. */
 Card, GroupBox, Expander, AccordionItem, RowGroupList, ListView, TreeView, GridView, DataGrid { border-radius: 4px; }
 
-/* SettingsCard-style cards: CardBackgroundFill with CardStroke, ControlFill feedback when clickable. */
-Card { border-color: var(--nz-card-stroke); background: var(--nz-card); }
-Card[clickable]:hover { border-color: var(--nz-card-stroke); background: var(--nz-control-hover); }
-Card[clickable]:active { border-color: var(--nz-card-stroke); background: var(--nz-control-pressed); }
+/* SettingsCard-style cards: CardBackgroundFill with CardStroke, ControlFill feedback when clickable. WinUI sizes card
+   fills to the inner border edge, so the translucent stroke darkens what lies behind the card instead of its fill. */
+Card { border-color: var(--nz-card-stroke); background: var(--nz-card); background-clip: padding-box; }
+Card[clickable]:hover { border-color: var(--nz-card-stroke); background: var(--nz-control-hover); background-clip: padding-box; }
+Card[clickable]:active { border-color: var(--nz-card-stroke); background: var(--nz-control-pressed); background-clip: padding-box; }
 
 /* WinUI Expander: a 48px header on CardBackgroundFill and a CardBackgroundFillSecondary panel with 16px padding. */
 Accordion { gap: 4px; }
@@ -957,12 +974,14 @@ Expander[expanded] > ExpanderHeader, AccordionItem[expanded] > AccordionItemHead
 ExpanderHeader:hover, AccordionItemHeader:hover { color: var(--nz-text); }
 ExpanderHeader:active, AccordionItemHeader:active { background: var(--nz-card); color: var(--nz-text-secondary); }
 ExpanderSubtitle, AccordionItemSubtitle { color: var(--nz-text-secondary); font-size: 12px; line-height: 16px; }
-ExpanderChevron, AccordionItemChevron { width: 12px; height: 12px; stroke-width: 1px; }
+/* The 12px ChevronDown glyph sits 24px from the header's end, as in the WinUI chevron button. */
+ExpanderChevron, AccordionItemChevron { width: 16px; height: 16px; stroke-width: 1px; }
 ExpanderPanelContent, AccordionItemPanelContent {
     padding: 16px;
     border-top-color: var(--nz-card-stroke);
     border-radius: 0 0 3px 3px;
     background: var(--nz-card-secondary);
+    background-clip: padding-box;
 }
 Expander:disabled > ExpanderHeader, AccordionItem:disabled > AccordionItemHeader { color: var(--nz-text-disabled); }
 ListViewItem, TreeViewItem, GridViewItem, ActionRow, PaginationPage, CalendarTitle,

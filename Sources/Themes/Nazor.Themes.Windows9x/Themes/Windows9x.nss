@@ -40,16 +40,29 @@
         scrollbar-thumb-hover-color: #c0c0c0;
         scrollbar-thumb-active-color: #c0c0c0;
         scrollbar-thumb-border-width: 1px;
+        /* Thumb and arrow buttons use the two-pixel EDGE_RAISED bevel of DrawFrameControl: outer #dfdfdf and black, inner
+           white and #808080. A pressed arrow button turns flat #808080 and moves its arrow one pixel down and right. */
         scrollbar-thumb-border-color: var(--win9x-dark);
-        scrollbar-thumb-border-highlight-color: var(--win9x-highlight);
+        scrollbar-thumb-border-highlight-color: var(--win9x-light);
+        scrollbar-thumb-inner-border-color: var(--win9x-shadow);
+        scrollbar-thumb-inner-border-highlight-color: var(--win9x-highlight);
         scrollbar-buttons: visible;
+        scrollbar-button-glyph: triangle;
         scrollbar-button-length: 16px;
         scrollbar-button-radius: 0;
         scrollbar-button-color: #000000;
-        scrollbar-button-disabled-color: #808080;
+        /* Windows keeps scroll arrows active at the scroll limits. */
+        scrollbar-button-disabled-color: #000000;
         scrollbar-button-background: #c0c0c0;
         scrollbar-button-hover-background: #c0c0c0;
         scrollbar-button-active-background: #c0c0c0;
+        scrollbar-button-border-width: 1px;
+        scrollbar-button-border-color: var(--win9x-dark);
+        scrollbar-button-border-highlight-color: var(--win9x-light);
+        scrollbar-button-inner-border-color: var(--win9x-shadow);
+        scrollbar-button-inner-border-highlight-color: var(--win9x-highlight);
+        scrollbar-button-active-border-color: var(--win9x-shadow);
+        scrollbar-button-active-glyph-offset: 1px;
         scrollbar-button-step: 16px;
     }
 

@@ -45,14 +45,20 @@
         scrollbar-thumb-border-width: 2px;
         scrollbar-thumb-border-color: var(--cde-dark-edge);
         scrollbar-thumb-border-highlight-color: var(--cde-light-edge);
+        /* Motif arrows: raised triangles in the face color lying in the trough, lit on the edges facing up or left. Pressing
+           one sinks it. Motif keeps the arrows active at the scroll limits. */
         scrollbar-buttons: visible;
+        scrollbar-button-glyph: raised-triangle;
         scrollbar-button-length: 15px;
         scrollbar-button-radius: 0;
-        scrollbar-button-color: var(--nz-on-control);
-        scrollbar-button-disabled-color: var(--nz-muted);
-        scrollbar-button-background: var(--nz-control);
-        scrollbar-button-hover-background: var(--nz-control);
-        scrollbar-button-active-background: var(--cde-pressed);
+        scrollbar-button-color: var(--nz-control);
+        scrollbar-button-disabled-color: var(--nz-control);
+        scrollbar-button-background: transparent;
+        scrollbar-button-hover-background: transparent;
+        scrollbar-button-active-background: transparent;
+        scrollbar-button-border-width: 1px;
+        scrollbar-button-border-color: var(--cde-dark-edge);
+        scrollbar-button-border-highlight-color: var(--cde-light-edge);
         scrollbar-button-step: 16px;
         scrollbar-button-repeat-delay: 250ms;
         scrollbar-button-repeat-interval: 50ms;

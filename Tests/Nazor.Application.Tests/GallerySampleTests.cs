@@ -286,17 +286,17 @@ public sealed class GallerySampleTests : IDisposable
     }
 
     [Theory]
-    [InlineData("Basic", "basic", 4, 4, 4, ScrollbarPlacement.Overlay, false)]
-    [InlineData("Fluent", "fluent", 12, 4, 8, ScrollbarPlacement.Overlay, false)]
-    [InlineData("NazorLeaf", "nazor-leaf", 8, 5, 7, ScrollbarPlacement.Overlay, false)]
-    [InlineData("Adwaita", "adwaita", 16, 3, 8, ScrollbarPlacement.Overlay, false)]
-    [InlineData("Breeze", "breeze", 21, 8, 8, ScrollbarPlacement.Reserve, false)]
-    [InlineData("Windows 9x", "windows-9x", 16, 16, 16, ScrollbarPlacement.Reserve, true)]
-    [InlineData("Windows XP", "windows-xp", 17, 15, 15, ScrollbarPlacement.Reserve, true)]
-    [InlineData("Windows 7", "windows-7", 17, 15, 15, ScrollbarPlacement.Reserve, true)]
-    [InlineData("CDE", "cde", 15, 15, 15, ScrollbarPlacement.Reserve, true)]
+    [InlineData("Basic", "basic", 4, 4, 4, ScrollbarPlacement.Overlay, ScrollbarButtons.None)]
+    [InlineData("Fluent", "fluent", 16, 2, 6, ScrollbarPlacement.Overlay, ScrollbarButtons.Expanded)]
+    [InlineData("NazorLeaf", "nazor-leaf", 8, 5, 7, ScrollbarPlacement.Overlay, ScrollbarButtons.None)]
+    [InlineData("Adwaita", "adwaita", 16, 3, 8, ScrollbarPlacement.Overlay, ScrollbarButtons.None)]
+    [InlineData("Breeze", "breeze", 21, 8, 8, ScrollbarPlacement.Reserve, ScrollbarButtons.None)]
+    [InlineData("Windows 9x", "windows-9x", 16, 16, 16, ScrollbarPlacement.Reserve, ScrollbarButtons.Visible)]
+    [InlineData("Windows XP", "windows-xp", 17, 15, 15, ScrollbarPlacement.Reserve, ScrollbarButtons.Visible)]
+    [InlineData("Windows 7", "windows-7", 17, 15, 15, ScrollbarPlacement.Reserve, ScrollbarButtons.Visible)]
+    [InlineData("CDE", "cde", 15, 15, 15, ScrollbarPlacement.Reserve, ScrollbarButtons.Visible)]
     public async Task Desktop_theme_styles_both_gallery_scrollbar_axes(
-        string label, string id, int lane, int thumb, int expanded, ScrollbarPlacement placement, bool arrows)
+        string label, string id, int lane, int thumb, int expanded, ScrollbarPlacement placement, ScrollbarButtons arrows)
     {
         await Pick("gallery-theme", label);
         await Show("scroll-view");
@@ -318,7 +318,7 @@ public sealed class GallerySampleTests : IDisposable
         var vertical = Assert.IsType<ScrollBarGeometry>(scene.GetScrollBar(view, horizontal: false));
         Assert.Equal(lane, horizontal.Bounds.Height);
         Assert.Equal(lane, vertical.Bounds.Width);
-        Assert.Equal(arrows, !horizontal.IncreaseButton.IsEmpty && !vertical.DecreaseButton.IsEmpty);
+        Assert.Equal(arrows != ScrollbarButtons.None, !horizontal.IncreaseButton.IsEmpty && !vertical.DecreaseButton.IsEmpty);
 
         input.PointerMoved(new Point(vertical.Thumb.X + vertical.Thumb.Width / 2, vertical.Thumb.Y + vertical.Thumb.Height / 2), KeyModifiers.None);
         scene.NotifyWheelScroll(view);

@@ -225,7 +225,7 @@ public sealed class ScrollBarTests : IDisposable
 
     [Theory]
     [InlineData("Basic", 4, 4, 4, false)]
-    [InlineData("Fluent", 12, 4, 8, true)]
+    [InlineData("Fluent", 16, 2, 6, false)]
     [InlineData("NazorLeaf", 8, 5, 7, false)]
     public void Existing_themes_use_their_scrollbar_metrics_and_system_forced_colors(
         string name, float laneWidth, float restingWidth, float expandedWidth, bool hidesAtRest)

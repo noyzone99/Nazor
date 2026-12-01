@@ -789,16 +789,17 @@ Draws `Image` stretched into `Destination`, clipped to `Clip` when set (an image
 Namespace: `Nazor.Graphics`
 
 ```csharp
-public sealed record DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color) : DrawCommand
+public sealed record DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color, bool Filled = false) : DrawCommand
 ```
 
-Strokes connected segments with round caps and joins (check marks and similar vector parts).
+Strokes connected segments with round caps and joins (check marks and similar vector parts), or fills the closed polygon they describe.
 
 | Parameter | Description |
 | --- | --- |
-| `Points` | The points (IReadOnlyList<Point>). |
-| `Thickness` | The logical inset distances on the four edges. |
-| `Color` | The color (Color). |
+| `Points` | The points in logical coordinates. |
+| `Thickness` | The stroke width in logical pixels. A filled polygon is also stroked when it is positive, which rounds its corners by half of it. |
+| `Color` | The stroke and fill color. |
+| `Filled` | Whether to close and fill the polygon instead of only stroking the segments. |
 
 [Source](../../Sources/Core/Nazor.Graphics/DisplayList.cs)
 
@@ -3332,8 +3333,8 @@ Namespace `Nazor.Graphics`. [Source](../../Sources/Core/Nazor.Graphics/DisplayLi
 
 | Declaration | Contract |
 | --- | --- |
-| `public sealed record DrawPolyline : DrawCommand, IEquatable<DrawPolyline>` | Strokes connected segments with round caps and joins (check marks and similar vector parts).<br>`Points`. The points (IReadOnlyList<Point>).<br>`Thickness`. The logical inset distances on the four edges.<br>`Color`. The color (Color). |
-| `public DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color)` | Strokes connected segments with round caps and joins (check marks and similar vector parts).<br>`Points`. The points (IReadOnlyList<Point>).<br>`Thickness`. The logical inset distances on the four edges.<br>`Color`. The color (Color). |
+| `public sealed record DrawPolyline : DrawCommand, IEquatable<DrawPolyline>` | Strokes connected segments with round caps and joins (check marks and similar vector parts), or fills the closed polygon they describe.<br>`Points`. The points in logical coordinates.<br>`Thickness`. The stroke width in logical pixels. A filled polygon is also stroked when it is positive, which rounds its corners by half of it.<br>`Color`. The stroke and fill color.<br>`Filled`. Whether to close and fill the polygon instead of only stroking the segments. |
+| `public DrawPolyline(IReadOnlyList<Point> Points, float Thickness, Color Color, bool Filled = false)` | Strokes connected segments with round caps and joins (check marks and similar vector parts), or fills the closed polygon they describe.<br>`Points`. The points in logical coordinates.<br>`Thickness`. The stroke width in logical pixels. A filled polygon is also stroked when it is positive, which rounds its corners by half of it.<br>`Color`. The stroke and fill color.<br>`Filled`. Whether to close and fill the polygon instead of only stroking the segments. |
 | `public override string ToString()` |  |
 | `protected override bool PrintMembers(StringBuilder builder)` |  |
 | `public static bool operator !=(DrawPolyline? left, DrawPolyline? right)` |  |
@@ -3342,11 +3343,12 @@ Namespace `Nazor.Graphics`. [Source](../../Sources/Core/Nazor.Graphics/DisplayLi
 | `public override bool Equals(object? obj)` |  |
 | `public override sealed bool Equals(DrawCommand? other)` |  |
 | `public bool Equals(DrawPolyline? other)` |  |
-| `public void Deconstruct(out IReadOnlyList<Point> Points, out float Thickness, out Color Color)` |  |
+| `public void Deconstruct(out IReadOnlyList<Point> Points, out float Thickness, out Color Color, out bool Filled)` |  |
 | `protected override Type EqualityContract { get; }` |  |
-| `public IReadOnlyList<Point> Points { get; init; }` | The points (IReadOnlyList<Point>). |
-| `public float Thickness { get; init; }` | The logical inset distances on the four edges. |
-| `public Color Color { get; init; }` | The color (Color). |
+| `public IReadOnlyList<Point> Points { get; init; }` | The points in logical coordinates. |
+| `public float Thickness { get; init; }` | The stroke width in logical pixels. A filled polygon is also stroked when it is positive, which rounds its corners by half of it. |
+| `public Color Color { get; init; }` | The stroke and fill color. |
+| `public bool Filled { get; init; }` | Whether to close and fill the polygon instead of only stroking the segments. |
 
 ### `DrawShadow`
 

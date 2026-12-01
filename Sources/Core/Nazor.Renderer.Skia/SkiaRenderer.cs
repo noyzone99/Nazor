@@ -217,12 +217,17 @@ public sealed partial class SkiaRenderer : IRenderer
                     DrawTextLayout(canvas, t);
                     break;
                 case DrawPolyline l when l.Points.Count > 1:
-                    using (var stroke = new SKPaint { IsAntialias = true, Style = SKPaintStyle.Stroke, StrokeWidth = l.Thickness, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round, Color = ToSk(l.Color) })
+                    using (var stroke = new SKPaint
                     {
-
+                        IsAntialias = true,
+                        Style = !l.Filled ? SKPaintStyle.Stroke : l.Thickness > 0 ? SKPaintStyle.StrokeAndFill : SKPaintStyle.Fill,
+                        StrokeWidth = l.Thickness, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round, Color = ToSk(l.Color),
+                    })
+                    {
                         using var builder = new SKPathBuilder();
                         builder.MoveTo(l.Points[0].X, l.Points[0].Y);
                         for (var i = 1; i < l.Points.Count; i++) builder.LineTo(l.Points[i].X, l.Points[i].Y);
+                        if (l.Filled) builder.Close();
                         using var path = builder.Detach();
                         canvas.DrawPath(path, stroke);
                     }

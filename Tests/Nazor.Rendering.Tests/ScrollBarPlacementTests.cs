@@ -284,6 +284,107 @@ public sealed class ScrollBarPlacementTests : IDisposable
     }
 
     [Fact]
+    public void Expanded_buttons_reserve_their_space_and_paint_only_while_the_bar_is_expanded()
+    {
+        SetStyle("scrollbar-buttons: expanded; scrollbar-width: 16px; scrollbar-button-length: 17px; scrollbar-button-color: red; " +
+            "scrollbar-button-disabled-color: red; scrollbar-thumb-width: 2px; scrollbar-thumb-expanded-width: 6px;");
+        var commands = Frame().Commands;
+        var bar = Bar();
+        Assert.Equal(17, bar.DecreaseButton.Height);
+        Assert.Equal(bar.DecreaseButton.Bottom, bar.Track.Y);
+        Assert.DoesNotContain(commands, c => c is DrawPolyline);
+        Assert.Contains(commands, c => c is FillRectangle f && f.Rect.Width == 2 && f.Rect.Height == bar.Thumb.Height);
+
+        input.PointerMoved(Center(bar.Track), KeyModifiers.None);
+        commands = Frame().Commands;
+        Assert.Equal(bar.Thumb, Bar().Thumb);
+        Assert.Equal(2, commands.OfType<DrawPolyline>().Count());
+        Assert.Contains(commands, c => c is FillRectangle f && f.Rect.Width == 6 && f.Rect.Height == bar.Thumb.Height);
+
+        input.PointerMoved(new Point(50, 50), KeyModifiers.None);
+        Assert.DoesNotContain(Frame().Commands, c => c is DrawPolyline);
+    }
+
+    [Theory]
+    [InlineData("triangle", 7, 4, 0)]
+    [InlineData("caret", 8, 6, 0.5)]
+    public void Filled_arrow_glyphs_point_in_their_scroll_direction_with_a_pixel_aligned_base(string glyph, float width, float height, float corner)
+    {
+        SetStyle($"scrollbar-buttons: visible; scrollbar-width: 16px; scrollbar-button-length: 16px; scrollbar-button-glyph: {glyph}; " +
+            "scrollbar-button-color: red; scrollbar-button-disabled-color: red;");
+        var commands = Frame().Commands;
+        var bar = Bar();
+        var arrows = commands.OfType<DrawPolyline>().Where(p => p.Filled).ToArray();
+        Assert.Equal(4, arrows.Length);
+        Assert.All(arrows, arrow => Assert.Equal(2 * corner, arrow.Thickness, 3));
+        var up = arrows.Single(a => Bounds(a).Bottom <= bar.DecreaseButton.Bottom && Bounds(a).X >= bar.Bounds.X);
+        var outer = Bounds(up).Inflate(corner);
+        Assert.InRange(outer.Width, width - 1, width + 0.001);
+        Assert.InRange(outer.Height, height - 1, height + 0.001);
+        Assert.Equal(MathF.Round(outer.Bottom), outer.Bottom, 3);
+        Assert.Equal(up.Points.Min(p => p.Y), up.Points[0].Y);
+
+        static Rect Bounds(DrawPolyline line)
+        {
+            var (left, top) = (line.Points.Min(p => p.X), line.Points.Min(p => p.Y));
+            return new Rect(left, top, line.Points.Max(p => p.X) - left, line.Points.Max(p => p.Y) - top);
+        }
+    }
+
+    [Fact]
+    public void Button_bevels_draw_two_rings_and_a_pressed_button_turns_flat_and_moves_its_arrow()
+    {
+        SetStyle("scrollbar-buttons: visible; scrollbar-width: 16px; scrollbar-button-length: 16px; scrollbar-button-radius: 0; " +
+            "scrollbar-button-glyph: triangle; scrollbar-button-color: blue; scrollbar-button-disabled-color: blue; " +
+            "scrollbar-button-border-width: 1px; scrollbar-button-border-color: black; scrollbar-button-border-highlight-color: lime; " +
+            "scrollbar-button-inner-border-color: gray; scrollbar-button-inner-border-highlight-color: yellow; " +
+            "scrollbar-button-active-border-color: red; scrollbar-button-active-glyph-offset: 1px;");
+        var commands = Frame().Commands;
+        var bar = Bar();
+        var inner = bar.IncreaseButton.Deflate(new Thickness(1, 1, 1, 1));
+        var outerRing = Assert.Single(commands.OfType<DrawBorder>(), b => b.Rect == bar.IncreaseButton);
+        Assert.Equal(new Nazor.Graphics.Color(0, 255, 0, 255), outerRing.Top.Color);
+        Assert.Equal(new Nazor.Graphics.Color(0, 0, 0, 255), outerRing.Bottom.Color);
+        var innerRing = Assert.Single(commands.OfType<DrawBorder>(), b => b.Rect == inner);
+        Assert.Equal(new Nazor.Graphics.Color(255, 255, 0, 255), innerRing.Left.Color);
+        Assert.Equal(new Nazor.Graphics.Color(128, 128, 128, 255), innerRing.Right.Color);
+        var resting = Arrow(commands, bar.IncreaseButton);
+
+        input.PointerMoved(Center(bar.IncreaseButton), KeyModifiers.None);
+        input.PointerPressed(Center(bar.IncreaseButton), PointerButton.Primary, KeyModifiers.None);
+        commands = Frame().Commands;
+        var flat = Assert.Single(commands.OfType<DrawBorder>(), b => b.Rect == bar.IncreaseButton);
+        Assert.All(new[] { flat.Top, flat.Right, flat.Bottom, flat.Left }, side => Assert.Equal(new Nazor.Graphics.Color(255, 0, 0, 255), side.Color));
+        Assert.DoesNotContain(commands.OfType<DrawBorder>(), b => b.Rect == inner);
+        var pressed = Arrow(commands, bar.IncreaseButton);
+        Assert.Equal(resting.Points[0].X + 1, pressed.Points[0].X, 3);
+        Assert.Equal(resting.Points[0].Y + 1, pressed.Points[0].Y, 3);
+
+        static DrawPolyline Arrow(IEnumerable<DrawCommand> commands, Rect button) => commands.OfType<DrawPolyline>()
+            .Single(p => p.Filled && p.Points.All(point => point.X >= button.X && point.X <= button.Right + 1 && point.Y >= button.Y && point.Y <= button.Bottom + 1));
+    }
+
+    [Fact]
+    public void Raised_triangles_lie_in_the_trough_and_light_the_edges_facing_up_or_left()
+    {
+        SetStyle("scrollbar-buttons: visible; scrollbar-width: 15px; scrollbar-button-length: 15px; scrollbar-button-glyph: raised-triangle; " +
+            "scrollbar-track-color: #a8988f; scrollbar-button-background: transparent; scrollbar-button-color: blue; scrollbar-button-disabled-color: blue; " +
+            "scrollbar-button-border-width: 1px; scrollbar-button-border-color: red; scrollbar-button-border-highlight-color: lime;");
+        var commands = Frame().Commands;
+        var bar = Bar();
+        Assert.Contains(commands, c => c is FillRectangle f && f.Rect == bar.Bounds);
+        Assert.DoesNotContain(commands.OfType<DrawBorder>(), b => b.Rect == bar.DecreaseButton);
+        var inUp = commands.OfType<DrawPolyline>().Where(p => p.Points.All(point => bar.DecreaseButton.Contains(point))).ToArray();
+        var fill = Assert.Single(inUp, p => p.Filled);
+        Assert.Equal(new Nazor.Graphics.Color(0, 0, 255, 255), fill.Color);
+        var edges = inUp.Where(p => !p.Filled).ToArray();
+        Assert.Equal(3, edges.Length);
+        var lit = Assert.Single(edges, e => e.Color == new Nazor.Graphics.Color(0, 255, 0, 255));
+        Assert.True(lit.Points.Average(p => p.X) < fill.Points[0].X, "The up arrow's left slant catches the light.");
+        Assert.Contains(edges, e => e.Color == new Nazor.Graphics.Color(255, 0, 0, 255) && Math.Abs(e.Points[0].Y - e.Points[1].Y) < 0.001);
+    }
+
+    [Fact]
     public void Short_scrollbars_clamp_buttons_and_thumbs_without_overlap()
     {
         SetStyle("width: 18px; height: 18px; scrollbar-buttons: visible; scrollbar-button-length: 100px;");

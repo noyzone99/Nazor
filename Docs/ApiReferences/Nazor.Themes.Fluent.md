@@ -26,7 +26,7 @@ Control states and metrics follow the WinUI 3 templates:
 - Dialogs place their content on an opaque `LayerFillColorAlt` area and their footer on the base fill, with 24px padding. Titles use the 20px semibold subtitle style.
 - The month calendar uses 40px days with 1px margins, a left title with trailing vertical navigation and localized shortest weekday names. Selection is outlined; Today is filled, with distinct hover, press, focus and disabled states. The picker popup has one rounded calendar edge.
 - Tooltips use 12/16px caption text.
-- Overlay scrollbars reveal a compact 4px indicator while scrolling or near the pointer. Hovering the scrollbar or capturing its thumb expands the indicator to 8px inside a stable 12px hit area. Forced colors use Basic's visible, system-colored thumb. [Windows scrolling controls](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/scroll-controls)
+- Overlay scrollbars always show a 2px panning indicator in a 16px lane. Hovering the lane or capturing the thumb expands the thumb to 6px and shows rounded caret arrows at both ends; their slots stay reserved, so the thumb does not move. Forced colors use Basic's visible, system-colored thumb. [Windows scrolling controls](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/scroll-controls)
 - Caption buttons use the subtle hover and pressed fills.
 - Overlays use the two-layer Fluent shadow, which is stronger in the dark scheme.
 - Headings follow the WinUI type ramp in semibold. Controls keep the natural line height of the font.
