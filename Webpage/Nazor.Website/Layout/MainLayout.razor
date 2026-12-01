@@ -61,6 +61,7 @@
             <a href="guide/">Developer guide</a>
             <a href="api/">API reference</a>
             <a href="devtools/">DevTools</a>
+            <a href="changelog/">Changelog</a>
             <a href="https://github.com/noyzone99/Nazor" target="_blank" rel="noopener">GitHub</a>
             <a href="https://github.com/noyzone99/Nazor/discussions" target="_blank" rel="noopener">Discussions</a>
             <a href="https://marketplace.visualstudio.com/items?itemName=Noyzone99.nazorvisualstudio" target="_blank" rel="noopener">Visual Studio</a>
@@ -143,7 +144,7 @@
         var relative = Navigation.ToBaseRelativePath(uri);
         var cut = relative.IndexOfAny(['#', '?']);
         var route = (cut >= 0 ? relative[..cut] : relative).Trim('/').ToLowerInvariant();
-        return route is "docs" or "guide" or "api" or "devtools"
+        return route is "docs" or "guide" or "api" or "devtools" or "changelog"
             || route.StartsWith("guide/", StringComparison.Ordinal)
             || route.StartsWith("api/", StringComparison.Ordinal)
             || route.StartsWith("devtools/", StringComparison.Ordinal);

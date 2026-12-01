@@ -26,6 +26,7 @@
     <SiteContentInput Include="$(NazorRepositoryRoot)\Docs\**\*" />
     <SiteContentInput Include="$(NazorRepositoryRoot)\Sources\Themes\Nazor.Themes.NazorLeaf\Fonts\*" />
     <SiteContentInput Include="$(NazorRepositoryRoot)\Directory.Build.props" />
+    <SiteContentInput Include="$(NazorRepositoryRoot)\README.md" />
     <SiteContentInput Include="..\Nazor.Website.Generator\**\*.cs;..\Shared\*.cs" Exclude="..\Nazor.Website.Generator\obj\**;..\Nazor.Website.Generator\bin\**" />
   </ItemGroup>
 

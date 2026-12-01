@@ -1,6 +1,6 @@
 # 32. Support and limitations
 
-This guide describes Nazor `0.1.2-alpha`, an alpha release for evaluation and feedback. APIs, component markup, NSS and tooling may change between previews.
+This guide describes Nazor `0.1.3-alpha`, an alpha release for evaluation and feedback. APIs, component markup, NSS and tooling may change between previews.
 
 ## Platform and distribution
 

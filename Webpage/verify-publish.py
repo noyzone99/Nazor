@@ -43,11 +43,12 @@ manifest = json.loads((site / "content/manifest.json").read_text(encoding="utf-8
 version = ET.parse("Directory.Build.props").findtext(".//NazorVersion")
 assert version and manifest["version"] == version, "Published documentation version differs from NazorVersion"
 pages = manifest["pages"]
-sources = {"Docs/Guide/README.md", "Docs/API.md"}
+sources = {"Docs/Guide/README.md", "Docs/API.md", "README.md"}
 sources.update(path.as_posix() for path in Path("Docs/Guide").glob("[0-9][0-9]-*.md"))
 sources.update(path.as_posix() for path in Path("Docs/ApiReferences").glob("*.md"))
 missing = sources - {page["source"] for page in pages}
 assert not missing, f"Missing documentation sources: {sorted(missing)}"
+assert any(page["route"] == "changelog" and page["source"] == "README.md" for page in pages), "Missing README changelog route"
 
 photo = "content/assets/nazor-github-banner.jpg"
 for asset in ["404.html", "docs/index.html", "_framework/blazor.webassembly.js", photo,

@@ -22,6 +22,17 @@ if (!File.Exists(Path.Combine(repository, "Docs", "Guide", "README.md")))
     return 1;
 }
 
+var version = ReadVersion(repository);
+var readme = File.ReadAllText(Path.Combine(repository, "README.md"));
+var changelog = Regex.Match(readme, @"^## Changelog[ \t]*\r?\n(?<body>.*?)(?=^#{1,2}[ \t]|\z)",
+    RegexOptions.Multiline | RegexOptions.Singleline).Groups["body"].Value;
+var latestRelease = Regex.Match(changelog, @"^### (?<version>\S+)[ \t]*\r?$", RegexOptions.Multiline).Groups["version"].Value;
+if (version.Length == 0 || latestRelease != version)
+{
+    Console.Error.WriteLine($"The first release under '## Changelog' in README.md must use '### {version}'.");
+    return 1;
+}
+
 if (Directory.Exists(output))
 {
     Directory.Delete(output, recursive: true);
@@ -30,13 +41,14 @@ if (Directory.Exists(output))
 Directory.CreateDirectory(output);
 
 var plans = PlanPages(repository);
-var routes = plans.ToDictionary(plan => plan.Source, plan => plan.Route, StringComparer.OrdinalIgnoreCase);
+var routes = plans.Where(plan => plan.Source != "README.md")
+    .ToDictionary(plan => plan.Source, plan => plan.Route, StringComparer.OrdinalIgnoreCase);
 var converter = new MarkdownConverter(repository, output, repositoryUrl, routes);
 var pages = new List<SitePage>();
 
 foreach (var plan in plans)
 {
-    var markdown = File.ReadAllText(Path.Combine(repository, plan.Source));
+    var markdown = plan.Source == "README.md" ? "# Changelog\n\n" + changelog : File.ReadAllText(Path.Combine(repository, plan.Source));
     var result = converter.Convert(markdown, plan.Source, plan.Route);
     var content = $"content/pages/{plan.Route}.html";
     var target = Path.Combine(output, "pages", plan.Route.Replace('/', Path.DirectorySeparatorChar) + ".html");
@@ -73,7 +85,7 @@ CopyStaticAssets(repository, output);
 
 var manifest = new SiteManifest
 {
-    Version = ReadVersion(repository),
+    Version = version,
     Repository = repositoryUrl,
     Pages = pages,
     Navigation = navigation,

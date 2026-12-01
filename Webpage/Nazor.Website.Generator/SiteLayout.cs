@@ -41,6 +41,7 @@ internal static class SiteLayout
     [
         ("Docs/DevTools.md", "devtools", GuideArea, "DevTools", null),
         ("Docs/DevTools-Protocol.md", "devtools/protocol", GuideArea, "DevTools", null),
+        ("README.md", "changelog", GuideArea, "Releases", null),
     ];
 
     public static readonly string[] Areas = [GuideArea, ApiArea];

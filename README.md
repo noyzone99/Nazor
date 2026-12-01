@@ -3,13 +3,13 @@
 **No WebView. No XAML. No native control wrappers.**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![NuGet 0.1.2-alpha](https://img.shields.io/badge/NuGet-0.1.2--alpha-004880?logo=nuget)](https://www.nuget.org/packages/Nazor.Templates/0.1.2-alpha)
+[![NuGet 0.1.3-alpha](https://img.shields.io/badge/NuGet-0.1.3--alpha-004880?logo=nuget)](https://www.nuget.org/packages/Nazor.Templates/0.1.3-alpha)
 [![.NET 10 tooling](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![CI build](https://github.com/noyzone99/Nazor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/noyzone99/Nazor/actions/workflows/tests.yml?query=branch%3Amain)
-[![Alpha release](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/noyzone99/Nazor/releases/tag/v0.1.2-alpha)
-[![Download Gallery](https://img.shields.io/badge/Gallery-download-blue.svg)](https://github.com/noyzone99/Nazor/releases/download/v0.1.2-alpha/Nazor.Gallery-portable.zip)
+[![Alpha release](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/noyzone99/Nazor/releases/tag/v0.1.3-alpha)
+[![Download Gallery](https://img.shields.io/badge/Gallery-download-blue.svg)](https://github.com/noyzone99/Nazor/releases/download/v0.1.3-alpha/Nazor.Gallery-portable.zip)
 
-[**Website**](https://noyzone99.github.io/Nazor/) · [Documentation](Docs/Guide/README.md) · [API Reference](Docs/API.md) · [Download Gallery](https://github.com/noyzone99/Nazor/releases/download/v0.1.2-alpha/Nazor.Gallery-portable.zip) · [Discussions](https://github.com/noyzone99/Nazor/discussions)
+[**Website**](https://noyzone99.github.io/Nazor/) · [Documentation](Docs/Guide/README.md) · [API Reference](Docs/API.md) · [Changelog](#changelog) · [Download Gallery](https://github.com/noyzone99/Nazor/releases/download/v0.1.3-alpha/Nazor.Gallery-portable.zip) · [Discussions](https://github.com/noyzone99/Nazor/discussions)
 
 [![Nazor Gallery in light and dark on Windows 11, KDE Plasma, and GNOME](Docs/Assets/nazor-desktops.gif)](https://noyzone99.github.io/Nazor/)
 
@@ -36,7 +36,7 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and
 Open an empty directory outside this repository and run:
 
 ```sh
-dotnet new install Nazor.Templates@0.1.2-alpha
+dotnet new install Nazor.Templates@0.1.3-alpha
 dotnet new nazor-app -n HelloNazor
 dotnet run --project HelloNazor
 ```
@@ -85,7 +85,7 @@ I wanted to build a desktop window the way I write a Blazor component, with reus
 
 ### Try the Gallery
 
-Explore controls, switch themes, and read the Razor source beside each live example. Download `Nazor.Gallery-portable.zip`, extract it, and run the following command from the extracted folder with the .NET 10 Runtime installed. [Gallery release](https://github.com/noyzone99/Nazor/releases/tag/v0.1.2-alpha) · [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+Explore controls, switch themes, and read the Razor source beside each live example. Download `Nazor.Gallery-portable.zip`, extract it, and run the following command from the extracted folder with the .NET 10 Runtime installed. [Gallery release](https://github.com/noyzone99/Nazor/releases/tag/v0.1.3-alpha) · [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ```sh
 dotnet Nazor.Samples.Gallery.dll
@@ -104,6 +104,30 @@ The portable build selects Wayland or X11 on Linux. Add `--drm` to run it from a
 ## Documentation
 
 [First desktop app tutorial](Docs/Guide/38-First-Desktop-Application.md) · [Developer guide](Docs/Guide/README.md) · [API Reference](Docs/API.md) · [NSS reference](Docs/Guide/19-NSS-Property-Reference.md) · [NuGet packages](Docs/NuGet.md#nuget-packages)
+
+## Changelog
+
+Release notes for the Nazor framework, developer tools, and website.
+
+### 0.1.3-alpha
+
+- Added NSS options for scrollbar arrows, end buttons that appear on expansion, and beveled borders. Updated the Fluent, Windows 7, Windows 9x, and CDE themes to use these options. [Scrollbar styling](Docs/Guide/20-Layout-and-Scrolling.md#placement-track-and-end-buttons)
+- Fixed a DevTools race that could reject the next page of the live tree or a selection request while the previous request was finishing.
+- Refreshed the Gallery preview. The website now loads carousel images on demand and serves readable guide and API pages with canonical URLs and social previews.
+- Expanded the API reference for accessibility and input, and fixed authentication for tagged Visual Studio Marketplace publishing.
+- **Breaking API change.** `StyleProperties.ScrollbarButtons` now uses `ScrollbarButtons` instead of `bool`. Replace `false` with `ScrollbarButtons.None` and `true` with `ScrollbarButtons.Visible` in C#. Existing NSS `none` and `visible` values still work. [Nazor.Style API](Docs/ApiReferences/Nazor.Style.md)
+
+### 0.1.2-alpha
+
+- Added a documentation website with an interactive Gallery carousel, guides, and API reference.
+- Added paged browsing for live DevTools trees and improved switching between themes in the Gallery.
+- Refined desktop themes and added support for styling client window frames.
+- Added a portable Gallery download for tagged releases and automated publication of NuGet packages and the Visual Studio extension from version tags.
+
+### 0.1.1-alpha
+
+- Added scrollbar styling options and updated the NSS grammar and documentation to match.
+- Expanded desktop theme coverage and documented scrollbar customization for applications.
 
 ## Performance
 
