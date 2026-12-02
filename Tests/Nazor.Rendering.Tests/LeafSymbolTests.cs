@@ -126,13 +126,8 @@ public sealed class LeafSymbolTests
             var run = Assert.Single(Assert.Single(harness.Scene.BuildDisplayList().Commands.OfType<DrawText>()).Layout.Shaped.Runs);
             Assert.Equal("NazorLeaf Icons", run.Face.FamilyName);
             Assert.All(run.Glyphs, glyph => Assert.NotEqual((ushort)0, glyph));
-            var source = ImageSource.FromFile(Path.Combine("LeafCatalog", entry.File));
+            var source = ImageSource.FromBytes(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "LeafCatalog", entry.File)));
             Assert.True(root.Component.SetParametersAsync(Parameters(null, source, size)).IsCompletedSuccessfully);
-            harness.Host.RunPending();
-            harness.Render(size, size, scale);
-            var loading = harness.Scene.WhenImagesLoaded();
-            harness.Host.RunUntil(() => loading.IsCompleted);
-            Assert.True(loading.IsCompletedSuccessfully);
             harness.Host.RunPending();
             var svgImage = harness.Render(size, size, scale);
             double error = 0, coverage = 0;

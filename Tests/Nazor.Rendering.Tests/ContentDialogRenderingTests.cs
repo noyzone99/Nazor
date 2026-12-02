@@ -90,6 +90,10 @@ public sealed class ContentDialogRenderingPage : ComponentBase
     }
 }
 
+[CollectionDefinition(nameof(ContentDialogRenderingCollection), DisableParallelization = true)]
+public sealed class ContentDialogRenderingCollection;
+
+[Collection(nameof(ContentDialogRenderingCollection))]
 public sealed class ContentDialogRenderingTests
 {
     public static IEnumerable<object?[]> ThemesAndDefaultActions()
