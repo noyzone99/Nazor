@@ -104,6 +104,7 @@ To test changes to Nazor itself, use PowerShell 7, the .NET SDK pinned in `globa
 pwsh -NoProfile -File Scripts/Build/build-native-matrix.ps1
 pwsh -NoProfile -File Scripts/Packaging/pack.ps1
 $feed = (Resolve-Path artifacts/packages).Path
+$version = (Select-Xml -LiteralPath Directory.Build.props -XPath '//NazorVersion').Node.InnerText
 ```
 
 From the directory that will contain your test project, add the local feed and install the template from its package file. Keep NuGet.org available for third-party dependencies. Use a separate NuGet cache when testing a local package with the same version as a published package.
@@ -111,7 +112,7 @@ From the directory that will contain your test project, add the local feed and i
 ```powershell
 dotnet new nugetconfig
 dotnet nuget add source "$feed" --name NazorLocal --configfile ./nuget.config
-dotnet new install "$feed/Nazor.Templates.0.1.2-alpha.nupkg"
+dotnet new install "$feed/Nazor.Templates.$version.nupkg"
 ```
 
 If both feeds offer the same Nazor version, map `Nazor.*` to the local feed in the test project's `nuget.config`. [NuGet package source mapping](https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping)

@@ -121,7 +121,7 @@ jobs:
         run: ./Scripts/Packaging/pack.ps1 -Symbols
 
       - name: Verify the release packages and tutorial
-        if: needs.version.outputs.release != ''
+        if: github.ref_type != 'tag' || needs.version.outputs.release != ''
         shell: pwsh
         run: |
           dotnet run --project Scripts/Tests/Documentation -c Release -- . artifacts/packages
